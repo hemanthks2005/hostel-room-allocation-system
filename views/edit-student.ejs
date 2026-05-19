@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<hr>
+
+<form action="/students/edit/<%= student.student_id %>" method="POST">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="fname" class="form-label">First Name</label>
+            <input type="text" class="form-control" id="fname" name="fname" value="<%= student.fname %>" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="lname" class="form-label">Last Name</label>
+            <input type="text" class="form-control" id="lname" name="lname" value="<%= student.lname %>" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="mob_no" class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" id="mob_no" name="mob_no" value="<%= student.mob_no %>" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" placeholder="10-digit number" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="year_of_study" class="form-label">Year of Study</label>
+            <input type="number" class="form-control" id="year_of_study" name="year_of_study" min="1" max="5" value="<%= student.year_of_study %>" required>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label for="room_id" class="form-label">Change Room No.</label>
+        <select class="form-select" id="room_id" name="room_id">
+            <% rooms.forEach(room => { %>
+                <option value="<%= room.room_id %>" <%= student.room_id === room.room_id ? 'selected' : '' %>>
+                    <%= room.room_no %>
+                </option>
+            <% }); %>
+        </select>
+    </div>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger" role="alert">
+            <%= error %>
+        </div>
+    <% } %>
+    <button type="submit" class="btn btn-primary">Update Student</button>
+    <a href="/students" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

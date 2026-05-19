@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1><%= title %></h1>
+    <a href="/visitors/add" class="btn btn-primary">Add New Visitor</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+            <th>ID</th>
+            <th>Visitor Name</th>
+            <th>In-Time</th>
+            <th>Out-Time</th>
+            <th>Student Visited</th>
+            <th>Room / Hostel</th>
+            <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% if (visitors.length > 0) { %>
+            <% visitors.forEach(visitor => { %>
+                <tr>
+                    <td><%= visitor.visitor_id %></td>
+                    <td><%= visitor.visitor_name %></td>
+                    <td><%= new Date(visitor.in_time).toLocaleString() %></td>
+                    <td><%= visitor.out_time ? new Date(visitor.out_time).toLocaleString() : '<span class="badge bg-success">Still In</span>' %></td>
+                    <td><%= visitor.fname %> <%= visitor.lname %></td>
+                    <td>
+                        <% if (visitor.room_no) { %>
+                            <%= visitor.room_no %> (<%= visitor.hostel_name %>)
+                        <% } else { %>
+                            <span class="text-muted">N/A</span>
+                        <% } %>
+                    </td>
+                    <td>
+                        <% if (!visitor.out_time) { %>
+                            <a href="/visitors/checkout/<%= visitor.visitor_id %>" class="btn btn-sm btn-info">Check Out</a>
+                        <% } %>
+                        <a href="/visitors/edit/<%= visitor.visitor_id %>" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="/visitors/delete/<%= visitor.visitor_id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this visitor log?');">Delete</a>
+                    </td>
+                </tr>                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="7" class="text-center">No visitor logs found.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('partials/footer') %>

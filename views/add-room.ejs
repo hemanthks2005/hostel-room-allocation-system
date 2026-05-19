@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<hr>
+
+<form action="/rooms/add" method="POST">
+    <div class="mb-3">
+        <label for="room_no" class="form-label">Room Number</label>
+        <input type="number" class="form-control" id="room_no" name="room_no" required>
+    </div>
+    <div class="mb-3">
+        <label for="capacity" class="form-label">Capacity</label>
+        <input type="number" class="form-control" id="capacity" name="capacity" min="1" required>
+    </div>
+    <div class="mb-3">
+        <label for="hostel_id" class="form-label">Hostel</label>
+        <select class="form-select" id="hostel_id" name="hostel_id" required>
+            <option value="">Select a hostel</option>
+            <% hostels.forEach(hostel => { %>
+                <option value="<%= hostel.hostel_id %>"><%= hostel.hostel_name %></option>
+            <% }); %>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Room</button>
+    <a href="/rooms" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

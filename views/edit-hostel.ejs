@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<hr>
+
+<form action="/hostels/edit/<%= hostel.hostel_id %>" method="POST">
+    <div class="mb-3">
+        <label for="hostel_name" class="form-label">Hostel Name</label>
+        <input type="text" class="form-control" id="hostel_name" name="hostel_name" value="<%= hostel.hostel_name %>" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Hostel</button>
+    <a href="/hostels" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

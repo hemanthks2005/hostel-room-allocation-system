@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<hr>
+
+<%
+function toLocalISOString(date) {
+    if (!date) return '';
+    const d = new Date(date);
+    // Adjust for timezone offset
+    const tzoffset = d.getTimezoneOffset() * 60000; //offset in milliseconds
+    const localISOTime = (new Date(d - tzoffset)).toISOString().slice(0, 16);
+    return localISOTime;
+}
+%>
+
+<form action="/visitors/edit/<%= visitor.visitor_id %>" method="POST">
+    <div class="mb-3">
+        <label for="visitor_name" class="form-label">Visitor Name</label>
+        <input type="text" class="form-control" id="visitor_name" name="visitor_name" value="<%= visitor.visitor_name %>" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="in_time" class="form-label">In-Time</label>
+            <input type="datetime-local" class="form-control" id="in_time" name="in_time" value="<%= toLocalISOString(visitor.in_time) %>" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="out_time" class="form-label">Out-Time</label>
+            <input type="datetime-local" class="form-control" id="out_time" name="out_time" value="<%= toLocalISOString(visitor.out_time) %>">
+        </div>
+    </div>
+    <div class="mb-3">
+        <label for="student_id" class="form-label">Student Visited</label>
+        <select class="form-select" id="student_id" name="student_id" required>
+            <option value="">Select a student</option>
+            <% students.forEach(student => { %>
+                <option value="<%= student.student_id %>" <%= visitor.student_id === student.student_id ? 'selected' : '' %>>
+                    <%= student.fname %> <%= student.lname %>
+                </option>
+            <% }); %>
+        </select>
+    </div>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger" role="alert">
+            <%= error %>
+        </div>
+    <% } %>
+    <button type="submit" class="btn btn-primary">Update Visitor Log</button>
+    <a href="/visitors" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

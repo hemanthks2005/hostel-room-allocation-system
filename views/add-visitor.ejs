@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<hr>
+
+<form action="/visitors/add" method="POST">
+    <div class="mb-3">
+        <label for="visitor_name" class="form-label">Visitor Name</label>
+        <input type="text" class="form-control" id="visitor_name" name="visitor_name" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="in_time" class="form-label">In-Time</label>
+            <input type="datetime-local" class="form-control" id="in_time" name="in_time" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="out_time" class="form-label">Out-Time</label>
+            <input type="datetime-local" class="form-control" id="out_time" name="out_time">
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            if (!document.getElementById('in_time').value) {
+                const now = new Date();
+                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                document.getElementById('in_time').value = now.toISOString().slice(0, 16);
+            }
+        });
+    </script>
+    <div class="mb-3">
+        <label for="student_id" class="form-label">Student Visited</label>
+        <select class="form-select" id="student_id" name="student_id" required>
+            <option value="">Select a student</option>
+            <% students.forEach(student => { %>
+                <option value="<%= student.student_id %>"><%= student.fname %> <%= student.lname %></option>
+            <% }); %>
+        </select>
+    </div>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger" role="alert">
+            <%= error %>
+        </div>
+    <% } %>
+    <button type="submit" class="btn btn-primary">Add Visitor Log</button>
+    <a href="/visitors" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card profile-card mb-4">
+                <div class="card-body text-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile" class="rounded-circle mb-3" style="width: 100px;">
+                    <h4 class="card-title"><%= student.fname %> <%= student.lname %></h4>
+                    <p class="text-muted">Student ID: <%= student.student_id %></p>
+                    <p class="badge bg-primary">Year <%= student.year_of_study %></p>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Mobile:</strong> <%= student.mob_no %></li>
+                    <li class="list-group-item"><strong>Hostel:</strong> <%= student.hostel_name || 'Not Assigned' %></li>
+                    <li class="list-group-item"><strong>Room No:</strong> <%= student.room_no || 'Not Assigned' %></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <% if (message) { %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= message %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Room Allocation Status</h5>
+                </div>
+                <div class="card-body">
+                    <% if (student.room_id) { %>
+                        <div class="alert alert-info">
+                            You are currently allocated to <strong>Room <%= student.room_no %></strong> in <strong><%= student.hostel_name %></strong>.
+                        </div>
+                    <% } else { %>
+                        <div class="alert alert-warning">
+                            You do not have a room allocated yet. Please request a room below.
+                        </div>
+                        
+                        <form action="/students/request-room" method="POST" class="mt-4">
+                            <div class="mb-3">
+                                <label for="hostel_id" class="form-label">Select Preferred Hostel</label>
+                                <select class="form-select" id="hostel_id" name="hostel_id" required>
+                                    <option value="" selected disabled>Choose a hostel...</option>
+                                    <% hostels.forEach(hostel => { %>
+                                        <option value="<%= hostel.hostel_id %>"><%= hostel.hostel_name %></option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-success">Request Room (Auto-Allocate)</button>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Recent Visitors</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Visitor logs specifically for you will appear here.</p>
+                    <a href="/visitors" class="btn btn-outline-primary btn-sm">View All Visitors</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

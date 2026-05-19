@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<div class="px-4 py-5 my-5 text-center bg-white rounded shadow-sm border-0">
+    <h1 class="display-5 fw-bold" style="color: var(--primary-color);">Admin Dashboard</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">Welcome back, <strong><%= session.admin.fname %></strong>. Manage all aspects of the hostel system from here.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="mb-3 text-warning"><i class="bi bi-file-earmark-person fs-1"></i></div>
+                <h5 class="card-title fw-bold">Pending Applications</h5>
+                <p class="card-text text-muted small">Approve or reject new student registrations.</p>
+                <a href="/students/applications" class="btn btn-warning w-100 text-dark fw-bold">Review Applications</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="mb-3 text-primary"><i class="bi bi-people fs-1"></i></div>
+                <h5 class="card-title fw-bold">Approved Students</h5>
+                <p class="card-text text-muted small">View and manage currently residing students.</p>
+                <a href="/students" class="btn btn-primary w-100">View Students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="mb-3 text-success"><i class="bi bi-door-open fs-1"></i></div>
+                <h5 class="card-title fw-bold">Room Management</h5>
+                <p class="card-text text-muted small">Allocate and manage room capacities and hostels.</p>
+                <div class="d-flex gap-2">
+                    <a href="/rooms" class="btn btn-outline-success w-50 btn-sm">Rooms</a>
+                    <a href="/hostels" class="btn btn-outline-success w-50 btn-sm">Hostels</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-2">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="mb-3 text-info"><i class="bi bi-journal-text fs-1"></i></div>
+                <h5 class="card-title fw-bold">Visitor Logs</h5>
+                <p class="card-text text-muted small">Review security and visitor entry/exit records.</p>
+                <a href="/visitors" class="btn btn-info w-100 text-white">View Visitors</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<%- include('partials/footer') %>

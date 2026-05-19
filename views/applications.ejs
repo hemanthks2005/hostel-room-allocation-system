@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<div class="row align-items-center mb-4">
+    <div class="col-md-6">
+        <h2 class="fw-bold" style="color: var(--primary-color);">Pending Registrations</h2>
+        <p class="text-muted">Review and approve new student applications.</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <span class="badge bg-warning text-dark"><%= applications.length %> Pending</span>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light text-uppercase small fw-bold">
+                    <tr>
+                        <th class="ps-4">Student ID</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Year</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (applications.length === 0) { %>
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">No pending applications found.</td>
+                        </tr>
+                    <% } %>
+                    <% applications.forEach(app => { %>
+                    <tr class="align-middle">
+                        <td class="ps-4"><strong><%= app.student_id %></strong></td>
+                        <td><%= app.fname %> <%= app.lname %></td>
+                        <td><%= app.mob_no %></td>
+                        <td><span class="badge bg-light text-dark">Year <%= app.year_of_study %></span></td>
+                        <td class="text-end pe-4">
+                            <form action="/students/approve/<%= app.student_id %>" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-success btn-sm rounded-pill px-3 me-2">Approve & Allocate</button>
+                            </form>
+                            <form action="/students/reject/<%= app.student_id %>" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<% if (typeof query !== 'undefined' && query.message) { %>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast show align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body"><%= query.message %></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>

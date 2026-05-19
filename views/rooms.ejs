@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1><%= title %></h1>
+    <a href="/rooms/add" class="btn btn-primary">Add New Room</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Room No.</th>
+                <th>Capacity</th>
+                <th>Hostel</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (rooms.length > 0) { %>
+                <% rooms.forEach(room => { %>
+                    <tr>
+                        <td><%= room.room_id %></td>
+                        <td><%= room.room_no %></td>
+                        <td><%= room.capacity %></td>
+                        <td><%= room.hostel_name %></td>
+                        <td>
+                            <a href="/rooms/edit/<%= room.room_id %>" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="/rooms/delete/<%= room.room_id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this room?');">Delete</a>
+                        </td>
+                    </tr>
+                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="5" class="text-center">No rooms found.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('partials/footer') %>

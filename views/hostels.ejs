@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1><%= title %></h1>
+    <a href="/hostels/add" class="btn btn-primary">Add New Hostel</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Hostel Name</th>
+                <th>No. of Rooms</th>
+                <th>No. of Students</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (hostels.length > 0) { %>
+                <% hostels.forEach(hostel => { %>
+                    <tr>
+                        <td><%= hostel.hostel_id %></td>
+                        <td><%= hostel.hostel_name %></td>
+                        <td><%= hostel.no_of_rooms %></td>
+                        <td><%= hostel.no_of_students %></td>
+                        <td>
+                            <a href="/hostels/edit/<%= hostel.hostel_id %>" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="/hostels/delete/<%= hostel.hostel_id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this hostel? This will also delete all associated rooms and students.');">Delete</a>
+                        </td>
+                    </tr>
+                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="5" class="text-center">No hostels found.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('partials/footer') %>
